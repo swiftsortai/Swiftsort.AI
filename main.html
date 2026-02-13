@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftSort.AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/main.css"> 
+    
+    <script src ="js/main.js"></script>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    
+    <!-- Background Particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-element floating-1"></div>
+    <div class="floating-element floating-2"></div>
+    <div class="floating-element floating-3"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Panel with System Info -->
+        <div class="left-panel">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="logo-text">SwiftSort.AI</div>
+            </div>
+            
+            <h1 class="system-title">AI-Powered Email Triage System</h1>
+            <p class="system-subtitle">Automated categorization and routing of incoming emails based on content and sentiment analysis. Eliminate manual triage and improve accuracy with AI-driven automation.</p>
+            
+            <ul class="features-list">
+                <li><i class="fas fa-bolt"></i> Automated email categorization</li>
+                <li><i class="fas fa-chart-line"></i> Sentiment-based routing</li>
+                <li><i class="fas fa-clock"></i> 80% faster processing time</li>
+                <li><i class="fas fa-check-double"></i> Consistent categorization</li>
+                <li><i class="fas fa-shield-alt"></i> Reduced SLA violations</li>
+            </ul>
+        </div>
+        
+        <!-- Right Panel with Forms -->
+        <div class="right-panel">
+            <div class="form-container">
+                <!-- Form Toggle -->
+                <div class="form-toggle">
+                    <button class="toggle-btn active" id="loginToggle">Login</button>
+                    <button class="toggle-btn" id="signupToggle">Sign Up</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form class="form active" id="loginForm">
+                    <div class="form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to access the Email Triage System</p>
+                    </div>
+                    
+                    <!-- Google Login -->
+                    <button type="button" class="google-btn" id="googleLoginBtn">
+                        <i class="fab fa-google"></i>
+                        <span id="googleLoginText">Sign in with Google</span>
+                        <div class="loading-spinner" id="googleLoginSpinner"></div>
+                    </button>
+                    
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-text">or</div>
+                        <div class="divider-line"></div>
+                    </div>
+                    
+                    <!-- Email Login -->
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="loginSubmitBtn">
+                        <span id="loginBtnText">Sign In</span>
+                        <div class="loading-spinner" id="loginSpinner"></div>
+                    </button>
+                    
+                    <div class="message" id="loginMessage"></div>
+                </form>
+                
+                <!-- Signup Form -->
+                <form class="form" id="signupForm">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Sign up for the Email Triage System</p>
+                    </div>
+                    
+                    <!-- Google Signup -->
+                    <button type="button" class="google-btn" id="googleSignupBtn">
+                        <i class="fab fa-google"></i>
+                        <span id="googleSignupText">Sign up with Google</span>
+                        <div class="loading-spinner" id="googleSignupSpinner"></div>
+                    </button>
+                    
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-text">or</div>
+                        <div class="divider-line"></div>
+                    </div>
+                    
+                    <!-- Name Fields -->
+                    <div class="name-group">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="firstName" class="form-control" placeholder="First name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="lastName" class="form-control" placeholder="Last name" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Date of Birth -->
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <div class="dob-group">
+                            <select id="dobDay" class="form-control" required>
+                                <option value="" disabled selected>Day</option>
+                                <!-- Options will be generated by JS -->
+                            </select>
+                            <select id="dobMonth" class="form-control" required>
+                                <option value="" disabled selected>Month</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                            <select id="dobYear" class="form-control" required>
+                                <option value="" disabled selected>Year</option>
+                                <!-- Options will be generated by JS -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="signupPassword" class="form-control" placeholder="Create a strong password" required>
+                        </div>
+                    </div>
+                    
+                    <!-- OTP Section (Hidden Initially) -->
+                    <div class="otp-section" id="otpSection">
+                        <h3 style="color: #fff; margin-bottom: 15px;">Verify Your Email</h3>
+                        <p style="color: #aaa; margin-bottom: 20px;">We've sent a 6-digit OTP to your email. Please enter it below:</p>
+                        
+                        <div class="otp-inputs">
+                            <input type="text" class="otp-input" maxlength="1" data-index="0">
+                            <input type="text" class="otp-input" maxlength="1" data-index="1">
+                            <input type="text" class="otp-input" maxlength="1" data-index="2">
+                            <input type="text" class="otp-input" maxlength="1" data-index="3">
+                            <input type="text" class="otp-input" maxlength="1" data-index="4">
+                            <input type="text" class="otp-input" maxlength="1" data-index="5">
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 25px;">
+                            <button type="button" class="submit-btn" id="verifyOtpBtn" style="width: 48%; background: linear-gradient(45deg, #4CAF50, #2E7D32);">
+                                Verify OTP
+                            </button>
+                            <button type="button" class="submit-btn" id="resendOtpBtn" style="width: 48%; background: linear-gradient(45deg, #aaa, #777);">
+                                Resend OTP
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="signupSubmitBtn">
+                        <span id="signupBtnText">Create Account</span>
+                        <div class="loading-spinner" id="signupSpinner"></div>
+                    </button>
+                    
+                    <div class="message" id="signupMessage"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+</body>
+</html>
