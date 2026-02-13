@@ -1,0 +1,11 @@
+[project]
+name = "swiftsort-ai"
+version = "1.0.0"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.vercel]
+  [tool.vercel.flask]
+  entrypoint = "app:app"
